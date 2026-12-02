@@ -1,1 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16-Bit Deep Sea Explorer</title>
+  <style>
+    :root {
+      --bg-dark: #071324;
+      --panel-bg: #0e2442;
+      --panel-border: #38bdf8;
+      --accent: #38bdf8;
+      --accent-warm: #fbbf24;
+      --text-main: #f0f9ff;
+      --text-muted: #bae6fd;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.5;
+      transition: background-color 0.4s ease;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pixel-box {
+      background-color: var(--panel-bg);
+      border: 4px solid var(--panel-border);
+      box-shadow:
+        inset -4px -4px 0px rgba(0, 0, 0, 0.45),
+        inset 4px 4px 0px rgba(255, 255, 255, 0.12),
+        6px 6px 0px rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    header.pixel-box {
+      text-align: center;
+      background: linear-gradient(180deg, #102a4c 0%, #09192f 100%);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 3.5vw, 2.3rem);
+      letter-spacing: 2px;
+      color: var(--accent-warm);
+      text-shadow: 3px 3px 0px #040b14;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    button.pixel-btn {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      color: var(--text-main);
+      background-color: #163a66;
+      border: 3px solid var(--accent);
+      box-shadow: 4px 4px 0px #040b14;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    button.pixel-btn:hover {
+      background-color: #1e4f8a;
+      transform: translate(-1px, -1px);
+    }
+
+    button.pixel-btn.active {
+      background-color: var(--accent-warm);
+      color: #071324;
+      border-color: #fef08a;
+    }
+
+    .canvas-wrap {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    canvas#oceanCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      color: var(--accent);
+      border-bottom: 2px dashed rgba(186, 230, 253, 0.3);
+      padding-bottom: 6px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 8px 0 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      background-color: #071324;
+      border: 2px solid var(--accent-warm);
+      color: var(--accent-warm);
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="pixel-box">
+      <div class="badge" id="zoneBadge">ZONE: SUNLIT ZONE (0–200m)</div>
+      <h1>16-BIT DEEP SEA ARCHIVE</h1>
+      <p class="subtitle" id="zoneSummary">
+        Bright blue waters with enough sunlight for photosynthesis, coral reefs, and fast-swimming fish.
+      </p>
+      <div class="controls" role="group" aria-label="Ocean Depth Zones">
+        <button class="pixel-btn active" data-zone="sunlit">Sunlit Zone</button>
+        <button class="pixel-btn" data-zone="twilight">Twilight Zone</button>
+        <button class="pixel-btn" data-zone="midnight">Midnight Zone</button>
+      </div>
+    </header>
+
+    <section class="pixel-box canvas-wrap" aria-label="Pixel Ocean Scene">
+      <canvas id="oceanCanvas" width="320" height="120"></canvas>
+    </section>
+
+    <main class="grid">
+      <article class="pixel-box">
+        <h2>Zone Field Notes</h2>
+        <ul id="zoneFacts">
+          <li><strong>Light:</strong> Plenty of sunlight reaches this layer.</li>
+          <li><strong>Life:</strong> Kelp forests, sea turtles, clownfish, and dolphins.</li>
+          <li><strong>Pressure:</strong> Low to moderate compared to deeper waters.</li>
+        </ul>
+      </article>
+
+      <article class="pixel-box">
+        <h2>Project Sections Ideas</h2>
+        <ul>
+          <li><strong>Marine Creatures:</strong> Pixel cards for sharks, anglerfish, or giant squid.</li>
+          <li><strong>Ocean Threats:</strong> Plastic pollution, warming waters, and conservation.</li>
+          <li><strong>Exploration Log:</strong> Submarines, bathyspheres, and sonar mapping.</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer>
+      School Project Template • Built with HTML, CSS &amp; Pixel Canvas
+    </footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("oceanCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const zones = {
+      sunlit: {
+        badge: "ZONE: SUNLIT ZONE (0–200m)",
+        summary: "Bright blue waters with enough sunlight for photosynthesis, coral reefs, and fast-swimming fish.",
+        bgTop: "#0ea5e9",
+        bgBottom: "#0369a1",
+        sand: "#eab308",
+        bgColor: "#071324",
+        facts: [
+          "<strong>Light:</strong> Plenty of sunlight reaches this layer.",
+          "<strong>Life:</strong> Kelp forests, sea turtles, clownfish, and dolphins.",
+          "<strong>Pressure:</strong> Low to moderate compared to deeper waters."
+        ]
+      },
+      twilight: {
+        badge: "ZONE: TWILIGHT ZONE (200–1,000m)",
+        summary: "Dim blue-gray water where sunlight fades quickly and many creatures glow in the dark.",
+        bgTop: "#1e3a8a",
+        bgBottom: "#0f172a",
+        sand: "#475569",
+        bgColor: "#050d1a",
+        facts: [
+          "<strong>Light:</strong> Too dim for plants to grow; bioluminescence is common.",
+          "<strong>Life:</strong> Lanternfish, hatchetfish, and vampire squids.",
+          "<strong>Temperature:</strong> Drops rapidly with depth."
+        ]
+      },
+      midnight: {
+        badge: "ZONE: MIDNIGHT ZONE (1,000–4,000m)",
+        summary: "Pitch-black depths with crushing pressure, freezing temperatures, and strange deep-sea adaptations.",
+        bgTop: "#090d16",
+        bgBottom: "#020408",
+        sand: "#1e293b",
+        bgColor: "#02050b",
+        facts: [
+          "<strong>Light:</strong> Zero natural sunlight—only creature-made light.",
+          "<strong>Life:</strong> Anglerfish, gulper eels, and giant isopods.",
+          "<strong>Pressure:</strong> Over 150 times surface pressure."
+        ]
+      }
+    };
+
+    let currentZone = zones.sunlit;
+
+    const fishList = [
+      { x: 40, y: 42, speed: 0.45, color: "#fb923c", fin: "#fef08a", dir: 1 },
+      { x: 210, y: 68, speed: 0.35, color: "#f43f5e", fin: "#fda4af", dir: -1 },
+      { x: 130, y: 30, speed: 0.55, color: "#38bdf8", fin: "#e0f2fe", dir: 1 }
+    ];
+
+    const bubbles = Array.from({ length: 14 }, (_, i) => ({
+      x: (i * 23) % canvas.width,
+      y: (i * 17) % canvas.height,
+      speed: 0.3 + (i % 3) * 0.15
+    }));
+
+    function drawPixelFish(f) {
+      const x = Math.floor(f.x);
+      const y = Math.floor(f.y);
+      ctx.fillStyle = f.color;
+
+      if (f.dir === 1) {
+        // Body
+        ctx.fillRect(x, y, 10, 6);
+        ctx.fillRect(x + 2, y - 2, 6, 2);
+        ctx.fillRect(x + 2, y + 6, 6, 2);
+        // Tail
+        ctx.fillStyle = f.fin;
+        ctx.fillRect(x - 4, y, 4, 6);
+        ctx.fillRect(x - 6, y - 1, 2, 3);
+        ctx.fillRect(x - 6, y + 4, 2, 3);
+        // Eye
+        ctx.fillStyle = "#071324";
+        ctx.fillRect(x + 7, y + 1, 2, 2);
+      } else {
+        ctx.fillRect(x, y, 10, 6);
+        ctx.fillRect(x + 2, y - 2, 6, 2);
+        ctx.fillRect(x + 2, y + 6, 6, 2);
+        ctx.fillStyle = f.fin;
+        ctx.fillRect(x + 10, y, 4, 6);
+        ctx.fillRect(x + 14, y - 1, 2, 3);
+        ctx.fillRect(x + 14, y + 4, 2, 3);
+        ctx.fillStyle = "#071324";
+        ctx.fillRect(x + 1, y + 1, 2, 2);
+      }
+    }
+
+    function render() {
+      // Stepped pixel-style bands for sky/water gradient
+      const bands = 8;
+      for (let i = 0; i < bands; i++) {
+        ctx.fillStyle = i < 4 ? currentZone.bgTop : currentZone.bgBottom;
+        const bandH = Math.ceil((canvas.height - 16) / bands);
+        ctx.fillRect(0, i * bandH, canvas.width, bandH);
+      }
+
+      // Seabed
+      ctx.fillStyle = currentZone.sand;
+      ctx.fillRect(0, canvas.height - 16, canvas.width, 16);
+
+      // Simple pixel seaweed
+      ctx.fillStyle = "#16a34a";
+      for (let sx = 24; sx < canvas.width; sx += 64) {
+        ctx.fillRect(sx, canvas.height - 26, 4, 10);
+        ctx.fillRect(sx + 2, canvas.height - 34, 4, 8);
+      }
+
+      // Bubbles
+      ctx.fillStyle = "rgba(224, 242, 254, 0.7)";
+      for (const b of bubbles) {
+        b.y -= b.speed;
+        if (b.y < 4) b.y = canvas.height - 20;
+        ctx.fillRect(Math.floor(b.x), Math.floor(b.y), 3, 3);
+      }
+
+      // Fish
+      for (const f of fishList) {
+        f.x += f.speed * f.dir;
+        if (f.x > canvas.width - 18) f.dir = -1;
+        if (f.x < 10) f.dir = 1;
+        drawPixelFish(f);
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    const buttons = document.querySelectorAll("button.pixel-btn");
+    const zoneBadge = document.getElementById("zoneBadge");
+    const zoneSummary = document.getElementById("zoneSummary");
+    const zoneFacts = document.getElementById("zoneFacts");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.zone;
+        currentZone = zones[key];
+        document.body.style.backgroundColor = currentZone.bgColor;
+        zoneBadge.textContent = currentZone.badge;
+        zoneSummary.textContent = currentZone.summary;
+        zoneFacts.innerHTML = currentZone.facts.map((fact) => `<li>${fact}</li>`).join("");
+
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
