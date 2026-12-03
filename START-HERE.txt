@@ -1,0 +1,92 @@
+LILY'S DEEP SEA ARCADE: OCEAN EXTRAS
+GitHub username: newberryli-art
+Repository: newberryli-art.github.io
+
+This update adds a ship-sunk 404 page, animated pixel fish, and an interactive
+hidden treasure chest to the ocean starter you already uploaded.
+
+STEP 1 - UPLOAD FIVE NEW FILES
+Unzip lily-ocean-upgrades.zip. In GitHub, open the repository's Code tab and
+choose Add file > Upload files. Upload these five files to the main folder
+beside index.html, style.css, and ocean.svg:
+
+  404.html
+  shipwreck.css
+  shipwreck.svg
+  ocean-extras.css
+  ocean-extras.js
+
+Commit the changes to the main branch. A message such as "Add ocean extras"
+is fine. START-HERE.txt is this guide; it does not need to go on the website.
+
+STEP 2 - ADD TWO LINES TO THE EXISTING HOME PAGE
+Click index.html in GitHub, then the pencil (Edit this file). Find </head>
+near the beginning of the file. Insert the following immediately above it:
+
+  <link rel="stylesheet" href="ocean-extras.css">
+  <script src="ocean-extras.js" defer></script>
+
+The end of the head section will look like this:
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ocean-extras.css">
+  <script src="ocean-extras.js" defer></script>
+</head>
+
+Keep the rest of Lily's homepage content and links. Commit the change.
+Her existing style.css and ocean.svg stay as they are.
+
+STEP 3 - TRY IT ON THE LIVE WEBSITE
+After GitHub finishes publishing, reload https://newberryli-art.github.io/.
+Fish should swim through the reef. Use the animation button to pause/resume.
+If your device requests reduced motion, the fish begin paused.
+
+Click or tap the chest near the sandy bottom-right side of the reef. It opens
+a treasure message. Keyboard users can reach the chest with Tab and activate
+it with Enter or Space; Escape closes the message.
+
+To inspect the shipwreck page directly, visit:
+https://newberryli-art.github.io/404.html
+
+To confirm GitHub uses it for missing pages, visit an address that does not
+exist, such as:
+https://newberryli-art.github.io/shipwreck-test
+
+Try a nested missing address too:
+https://newberryli-art.github.io/underwater/shipwreck-test
+
+The 404 page's root-relative asset and home links make it work at nested
+addresses. Return to the Arcade should take you back to the home page.
+
+IF AN UPDATE DOES NOT SHOW UP YET
+GitHub Pages publication may take up to 10 minutes. Check the repository's
+Actions tab for the deployment result, then reload. A hard refresh may help:
+Windows: Ctrl + Shift + R. Mac: Command + Shift + R.
+Check exact lowercase filenames and ensure the five files are in the main
+folder, not inside an extra folder or still inside a ZIP archive.
+
+WHAT THE FILES DO
+404.html: the missing-page message and links home.
+shipwreck.svg: the matching pixel-art wreck illustration.
+shipwreck.css: layout and styling for the shipwreck page.
+ocean-extras.css: fish animation, motion control, and treasure styling.
+ocean-extras.js: adds the fish and chest interaction to the homepage and
+supports treasure discovery and motion preferences in this browser.
+
+The treasure and animation preference may be remembered in the visitor's
+browser. Private browsing or storage restrictions can prevent remembering;
+the interactions still work. There is no sign-in, server, or external package.
+
+SCHOOL PROJECT NOTES
+Parts 1 and 2 were already completed. These are optional Part 4 enhancements.
+The individual game pages from Part 3 still need Lily's actual class projects.
+Any game link whose page has not been uploaded will show the shipwreck page.
+Keep her existing game files, JavaScript, and other game assets.
+
+WHY IT WORKS
+HTML creates the page and connects the files. CSS draws and animates the fish.
+JavaScript makes the chest interactive and handles the animation button.
+GitHub Pages serves 404.html when a requested page does not exist.
+
+Official 404 instructions:
+https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site

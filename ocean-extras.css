@@ -1,0 +1,208 @@
+/* Extra ocean features. Load after style.css so the original theme stays intact. */
+.ocean-scene-enhanced {
+  position: relative;
+  isolation: isolate;
+}
+.hero.ocean-scene-enhanced::before {
+  z-index: 1;
+  pointer-events: none;
+}
+.hero.ocean-scene-enhanced .hero-inner {
+  z-index: 2;
+  pointer-events: none;
+}
+.hero.ocean-scene-enhanced .hero-inner a,
+.hero.ocean-scene-enhanced .hero-inner button {
+  pointer-events: auto;
+}
+.ocean-life {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shipwreck-scene .ocean-life { z-index: 2; }
+.ocean-swimmer {
+  display: block;
+  position: absolute;
+  left: -110px;
+  top: var(--fish-depth);
+  width: var(--fish-width);
+  animation: ocean-swim-right var(--fish-duration) steps(160, end) var(--fish-delay) infinite;
+  animation-play-state: paused;
+}
+.ocean-swimmer svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+}
+.ocean-swimmer--left {
+  left: auto;
+  right: -110px;
+  animation-name: ocean-swim-left;
+}
+.ocean-swimmer--left svg { transform: scaleX(-1); }
+.ocean-motion-enabled .ocean-swimmer { animation-play-state: running; }
+.ocean-motion-paused .ocean-swimmer { animation-play-state: paused; }
+@keyframes ocean-swim-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--ocean-travel, 1300px)); }
+}
+@keyframes ocean-swim-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--ocean-travel, 1300px))); }
+}
+
+/* A transparent button makes the chest already painted in ocean.svg clickable. */
+.ocean-treasure-trigger,
+.ocean-treasure-trigger:hover,
+.ocean-treasure-trigger:active {
+  position: absolute;
+  z-index: 3;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ocean-treasure-trigger:hover {
+  outline: 2px dashed #ffd68b;
+  outline-offset: 3px;
+}
+.ocean-treasure-trigger:focus-visible {
+  outline: 3px solid #fff4bd;
+  outline-offset: 4px;
+}
+.ocean-treasure-trigger.is-found::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: -9px;
+  right: 8px;
+  background: #dcfff3;
+  box-shadow: -4px 0 #6fbcb1, 4px 0 #6fbcb1, 0 -4px #6fbcb1, 0 4px #6fbcb1;
+}
+.ocean-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 12px 24px 0;
+  color: #b7d7d8;
+}
+.ocean-controls p {
+  margin: 0;
+  font-size: 14px;
+}
+button.ocean-motion-toggle,
+button.ocean-motion-toggle:hover {
+  min-height: 44px;
+  margin: 0 0 0 auto;
+  padding: 8px 12px;
+  border: 2px solid #45808a;
+  border-radius: 0;
+  background: #0d3044;
+  box-shadow: 3px 3px #071e2f;
+  color: #d5f4ee;
+  font-size: 14px;
+  font-family: inherit;
+}
+button.ocean-motion-toggle:hover { border-color: #ffd68b; }
+
+/* The reward uses a native dialog: Escape closes it and the page stays behind it. */
+.ocean-treasure-dialog {
+  box-sizing: border-box;
+  width: min(470px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px 25px 24px;
+  border: 4px solid #74bdb5;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #041924;
+  background: #0d3044;
+  color: #e6f7f3;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  line-height: 1.6;
+  overflow: auto;
+}
+.ocean-treasure-dialog::backdrop { background: #041624cc; }
+.ocean-treasure-dialog[open] { display: block; }
+.ocean-treasure-dialog h2 {
+  margin: 0 0 12px;
+  color: #ffd68b;
+  font-size: clamp(24px, 5vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+  text-shadow: 3px 3px #061d30;
+}
+.ocean-treasure-dialog p { margin: 0 0 16px; font-size: 16px; }
+.ocean-reward-art { display: block; width: 160px; height: 128px; margin: 10px auto 10px; }
+.ocean-treasure-dialog .ocean-reward-label {
+  margin: 0 0 6px;
+  color: #a4efe0;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.ocean-treasure-dialog .ocean-reward-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  margin: 4px 0 16px;
+  border: 2px solid #458c8d;
+  color: #d8fff0;
+  background: #164b55;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.ocean-treasure-dialog .ocean-reward-copy { color: #b7d7d8; font-size: 14px; }
+.ocean-dialog-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.ocean-treasure-dialog button {
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 13px;
+  font-size: 14px;
+  border-radius: 0;
+  touch-action: manipulation;
+}
+.ocean-treasure-dialog button.ocean-dialog-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 5px 9px;
+  color: #d5f4ee;
+  background: #143c4d;
+  border: 2px solid #45808a;
+  box-shadow: none;
+}
+.ocean-treasure-dialog button.ocean-hide-treasure {
+  background: #143c4d;
+  border: 2px solid #45808a;
+  color: #d5f4ee;
+}
+.ocean-treasure-dialog button:hover { filter: brightness(1.1); }
+.ocean-treasure-dialog button:focus-visible,
+button.ocean-motion-toggle:focus-visible {
+  outline: 3px solid #fff4bd;
+  outline-offset: 4px;
+}
+@media (max-width: 720px) {
+  .ocean-controls { padding: 12px 18px 0; }
+  .ocean-swimmer { width: calc(var(--fish-width) * .8); }
+}
+@media (max-width: 390px) {
+  .ocean-treasure-dialog { padding: 25px 16px 20px; }
+  .ocean-dialog-actions { gap: 10px; }
+  .ocean-treasure-dialog button { padding: 9px 10px; }
+}
