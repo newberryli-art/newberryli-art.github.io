@@ -1,0 +1,68 @@
+/* Shared 16-bit ocean theme. All the game pages use this file. */
+:root {
+  --deep: #0a263b;
+  --panel: #103b50;
+  --line: #3f9eaa;
+  --aqua: #a4efe0;
+  --gold: #ffd68b;
+  --text: #e6f7f3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: #0a263b;
+  font-family: 'Courier New', monospace;
+  line-height: 1.6;
+}
+a { color: inherit; }
+header { background: #0b2e43; border-bottom: 4px solid #3b8b95; }
+.topbar { max-width: 1160px; margin: auto; padding: 15px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.brand { text-decoration: none; color: var(--aqua); font-size: 18px; font-weight: bold; letter-spacing: 1px; display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 30px; height: 30px; image-rendering: pixelated; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { display: inline-block; padding: 5px 12px; color: #d5f4ee; text-decoration: none; font-weight: bold; font-size: 14px; border: 2px solid transparent; }
+nav a:hover, nav a:focus-visible, nav a[aria-current='page'] { color: var(--gold); border-color: #4f99a0; background: #153f50; }
+/* The pixel-art scene is a local file. No external images or fonts needed. */
+.hero { position: relative; min-height: 440px; display: flex; align-items: center; background: #165a7c url('ocean.svg') right center / auto 100% no-repeat; image-rendering: pixelated; border-bottom: 4px solid #56796e; }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,35,53,.88) 0%, rgba(7,35,53,.76) 34%, rgba(7,35,53,.13) 68%, transparent 100%); }
+.hero-inner { position: relative; width: 100%; max-width: 1160px; margin: auto; padding: 50px 36px 62px; }
+.eyebrow { color: var(--aqua); font-size: 13px; font-weight: bold; letter-spacing: 2px; margin: 0 0 12px; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: clamp(42px, 7vw, 78px); line-height: .98; letter-spacing: -3px; margin-bottom: 20px; font-weight: 900; color: #d8fff0; text-shadow: 4px 4px 0 #092b40, 7px 7px 0 #236270; }
+h1 span { color: var(--gold); }
+.intro { max-width: 450px; font-size: 16px; margin-bottom: 24px; color: #edf9f5; }
+.button, button { display: inline-block; background: #f3c67d; color: #173444; text-decoration: none; font-family: inherit; font-weight: bold; font-size: 15px; border: 3px solid #ffe4a7; box-shadow: 4px 4px 0 #092536; padding: 10px 20px; cursor: pointer; }
+.button:hover, button:hover { background: #ffdfa0; }
+.button:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.section { max-width: 1160px; margin: auto; padding: 30px 24px 36px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.section h2 { color: var(--aqua); font-size: 24px; margin: 0; letter-spacing: 1px; }
+.section-head p { color: #a9c9cd; font-size: 13px; margin: 0; }
+.game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.game-card { text-decoration: none; color: var(--text); border: 3px solid #377e89; background: #10374b; box-shadow: 4px 4px 0 #061d30; padding: 15px; display: block; }
+.game-card:hover, .game-card:focus-visible { border-color: var(--gold); background: #174759; }
+.game-art { background: #0b2a40; height: 76px; display: grid; place-items: center; border: 2px solid #28616f; margin-bottom: 12px; overflow: hidden; }
+.game-art svg { width: 110px; height: 66px; image-rendering: pixelated; }
+.game-number { color: #94d9cf; font-size: 12px; letter-spacing: 1px; margin: 0; }
+.game-card h3 { color: var(--gold); font-size: 20px; margin: 3px 0; }
+.game-card p { margin-bottom: 10px; font-size: 13px; }
+.game-card .play { color: var(--aqua); font-size: 13px; font-weight: bold; }
+footer { border-top: 2px solid #285564; text-align: center; color: #a9c9cd; padding: 18px; font-size: 12px; }
+footer p { margin: 0; }
+/* A matching layout for individual games. */
+.project { min-height: calc(100vh - 130px); padding: 38px 18px; background: #104568 url('ocean.svg') center / cover fixed; image-rendering: pixelated; }
+.project-panel { max-width: 900px; margin: 0 auto; padding: 25px; background: #0a263bf2; border: 3px solid var(--line); box-shadow: 5px 5px 0 #061d30; }
+.project-panel h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.15; color: var(--gold); }
+.project-panel h2 { color: var(--aqua); }
+.game-stage { overflow: auto; padding: 18px; border: 2px solid #367985; background: #071e2f; margin: 20px 0; text-align: center; }
+canvas { display: block; max-width: 100%; height: auto; margin: auto; image-rendering: pixelated; }
+@media (max-width: 720px) {
+  .hero { min-height: 400px; background-position: 68% center; background-size: cover; }
+  .hero::before { background: linear-gradient(90deg, #072335e8, #07233580); }
+  .hero-inner { padding: 40px 22px; }
+  .game-grid { grid-template-columns: 1fr; }
+  .topbar { padding: 12px 18px; gap: 8px; }
+  nav a { padding: 4px 8px; }
+}
