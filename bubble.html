@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16-Bit Bubbles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --px: 4px; /* Base pixel size for the 16-bit bubble sprite */
+      --bg-top: #14102d;
+      --bg-bottom: #261b4c;
+      --outline: #090714;
+      --bubble-base: #38bdf8;
+      --bubble-shade: #0284c7;
+      --bubble-hi: #e0f2fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--bg-top) 0px,
+        var(--bg-top) 16px,
+        var(--bg-bottom) 16px,
+        var(--bg-bottom) 32px
+      );
+      color: #f8fafc;
+      font-family: "Press Start 2P", monospace;
+      display: grid;
+      place-items: center;
+      image-rendering: pixelated;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      max-width: 680px;
+    }
+
+    .content h1 {
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      line-height: 1.5;
+      color: #fde047;
+      text-shadow: 4px 4px 0 var(--outline);
+      margin-bottom: 1rem;
+    }
+
+    .content p {
+      font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+      line-height: 1.8;
+      color: #e2e8f0;
+      text-shadow: 2px 2px 0 var(--outline);
+    }
+
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* 12x12 stepped pixel bubble built from a single pixel unit + box-shadow */
+    .pixel-bubble {
+      position: absolute;
+      bottom: -96px;
+      width: var(--px);
+      height: var(--px);
+      background: var(--bubble-base);
+      transform-origin: top left;
+      box-shadow:
+        /* Row 0 (top edge) */
+        calc(var(--px) * 4) calc(var(--px) * 0) 0 var(--outline),
+        calc(var(--px) * 5) calc(var(--px) * 0) 0 var(--outline),
+        calc(var(--px) * 6) calc(var(--px) * 0) 0 var(--outline),
+        calc(var(--px) * 7) calc(var(--px) * 0) 0 var(--outline),
+        /* Row 1 */
+        calc(var(--px) * 2) calc(var(--px) * 1) 0 var(--outline),
+        calc(var(--px) * 3) calc(var(--px) * 1) 0 var(--outline),
+        calc(var(--px) * 4) calc(var(--px) * 1) 0 var(--bubble-hi),
+        calc(var(--px) * 5) calc(var(--px) * 1) 0 var(--bubble-hi),
+        calc(var(--px) * 6) calc(var(--px) * 1) 0 var(--bubble-base),
+        calc(var(--px) * 7) calc(var(--px) * 1) 0 var(--bubble-base),
+        calc(var(--px) * 8) calc(var(--px) * 1) 0 var(--outline),
+        calc(var(--px) * 9) calc(var(--px) * 1) 0 var(--outline),
+        /* Row 2 */
+        calc(var(--px) * 1) calc(var(--px) * 2) 0 var(--outline),
+        calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--outline),
+        calc(var(--px) * 3) calc(var(--px) * 2) 0 var(--bubble-hi),
+        calc(var(--px) * 4) calc(var(--px) * 2) 0 #ffffff,
+        calc(var(--px) * 5) calc(var(--px) * 2) 0 var(--bubble-hi),
+        calc(var(--px) * 6) calc(var(--px) * 2) 0 var(--bubble-base),
+        calc(var(--px) * 7) calc(var(--px) * 2) 0 var(--bubble-base),
+        calc(var(--px) * 8) calc(var(--px) * 2) 0 var(--bubble-base),
+        calc(var(--px) * 9) calc(var(--px) * 2) 0 var(--outline),
+        calc(var(--px) * 10) calc(var(--px) * 2) 0 var(--outline),
+        /* Row 3 */
+        calc(var(--px) * 1) calc(var(--px) * 3) 0 var(--outline),
+        calc(var(--px) * 2) calc(var(--px) * 3) 0 var(--bubble-hi),
+        calc(var(--px) * 3) calc(var(--px) * 3) 0 var(--bubble-hi),
+        calc(var(--px) * 4) calc(var(--px) * 3) 0 var(--bubble-base),
+        calc(var(--px) * 5) calc(var(--px) * 3) 0 var(--bubble-base),
+        calc(var(--px) * 6) calc(var(--px) * 3) 0 var(--bubble-base),
+        calc(var(--px) * 7) calc(var(--px) * 3) 0 var(--bubble-base),
+        calc(var(--px) * 8) calc(var(--px) * 3) 0 var(--bubble-base),
+        calc(var(--px) * 9) calc(var(--px) * 3) 0 var(--bubble-shade),
+        calc(var(--px) * 10) calc(var(--px) * 3) 0 var(--outline),
+        /* Row 4-7 body */
+        calc(var(--px) * 0) calc(var(--px) * 4) 0 var(--outline),
+        calc(var(--px) * 1) calc(var(--px) * 4) 0 var(--bubble-base),
+        calc(var(--px) * 2) calc(var(--px) * 4) 0 var(--bubble-base),
+        calc(var(--px) * 3) calc(var(--px) * 4) 0 var(--bubble-base),
+        calc(var(--px) * 4) calc(var(--px) * 4) 0 var(--bubble-base),
+        calc(var(--px) * 5) calc(var(--px) * 4) 0 var(--bubble-base),
+        calc(var(--px) * 6) calc(var(--px) * 4) 0 var(--bubble-base),
+        calc(var(--px) * 7) calc(var(--px) * 4) 0 var(--bubble-base),
+        calc(var(--px) * 8) calc(var(--px) * 4) 0 var(--bubble-shade),
+        calc(var(--px) * 9) calc(var(--px) * 4) 0 var(--bubble-shade),
+        calc(var(--px) * 10) calc(var(--px) * 4) 0 var(--bubble-shade),
+        calc(var(--px) * 11) calc(var(--px) * 4) 0 var(--outline),
+        calc(var(--px) * 0) calc(var(--px) * 5) 0 var(--outline),
+        calc(var(--px) * 1) calc(var(--px) * 5) 0 var(--bubble-base),
+        calc(var(--px) * 2) calc(var(--px) * 5) 0 var(--bubble-base),
+        calc(var(--px) * 3) calc(var(--px) * 5) 0 var(--bubble-base),
+        calc(var(--px) * 4) calc(var(--px) * 5) 0 var(--bubble-base),
+        calc(var(--px) * 5) calc(var(--px) * 5) 0 var(--bubble-base),
+        calc(var(--px) * 6) calc(var(--px) * 5) 0 var(--bubble-base),
+        calc(var(--px) * 7) calc(var(--px) * 5) 0 var(--bubble-shade),
+        calc(var(--px) * 8) calc(var(--px) * 5) 0 var(--bubble-shade),
+        calc(var(--px) * 9) calc(var(--px) * 5) 0 var(--bubble-shade),
+        calc(var(--px) * 10) calc(var(--px) * 5) 0 var(--bubble-shade),
+        calc(var(--px) * 11) calc(var(--px) * 5) 0 var(--outline),
+        calc(var(--px) * 0) calc(var(--px) * 6) 0 var(--outline),
+        calc(var(--px) * 1) calc(var(--px) * 6) 0 var(--bubble-base),
+        calc(var(--px) * 2) calc(var(--px) * 6) 0 var(--bubble-base),
+        calc(var(--px) * 3) calc(var(--px) * 6) 0 var(--bubble-base),
+        calc(var(--px) * 4) calc(var(--px) * 6) 0 var(--bubble-base),
+        calc(var(--px) * 5) calc(var(--px) * 6) 0 var(--bubble-base),
+        calc(var(--px) * 6) calc(var(--px) * 6) 0 var(--bubble-shade),
+        calc(var(--px) * 7) calc(var(--px) * 6) 0 var(--bubble-shade),
+        calc(var(--px) * 8) calc(var(--px) * 6) 0 var(--bubble-shade),
+        calc(var(--px) * 9) calc(var(--px) * 6) 0 var(--bubble-shade),
+        calc(var(--px) * 10) calc(var(--px) * 6) 0 var(--bubble-shade),
+        calc(var(--px) * 11) calc(var(--px) * 6) 0 var(--outline),
+        calc(var(--px) * 0) calc(var(--px) * 7) 0 var(--outline),
+        calc(var(--px) * 1) calc(var(--px) * 7) 0 var(--bubble-base),
+        calc(var(--px) * 2) calc(var(--px) * 7) 0 var(--bubble-base),
+        calc(var(--px) * 3) calc(var(--px) * 7) 0 var(--bubble-base),
+        calc(var(--px) * 4) calc(var(--px) * 7) 0 var(--bubble-base),
+        calc(var(--px) * 5) calc(var(--px) * 7) 0 var(--bubble-shade),
+        calc(var(--px) * 6) calc(var(--px) * 7) 0 var(--bubble-shade),
+        calc(var(--px) * 7) calc(var(--px) * 7) 0 var(--bubble-shade),
+        calc(var(--px) * 8) calc(var(--px) * 7) 0 var(--bubble-shade),
+        calc(var(--px) * 9) calc(var(--px) * 7) 0 var(--bubble-shade),
+        calc(var(--px) * 10) calc(var(--px) * 7) 0 var(--bubble-shade),
+        calc(var(--px) * 11) calc(var(--px) * 7) 0 var(--outline),
+        /* Row 8-11 lower curve & shadow */
+        calc(var(--px) * 1) calc(var(--px) * 8) 0 var(--outline),
+        calc(var(--px) * 2) calc(var(--px) * 8) 0 var(--bubble-base),
+        calc(var(--px) * 3) calc(var(--px) * 8) 0 var(--bubble-base),
+        calc(var(--px) * 4) calc(var(--px) * 8) 0 var(--bubble-shade),
+        calc(var(--px) * 5) calc(var(--px) * 8) 0 var(--bubble-shade),
+        calc(var(--px) * 6) calc(var(--px) * 8) 0 var(--bubble-shade),
+        calc(var(--px) * 7) calc(var(--px) * 8) 0 var(--bubble-shade),
+        calc(var(--px) * 8) calc(var(--px) * 8) 0 var(--bubble-shade),
+        calc(var(--px) * 9) calc(var(--px) * 8) 0 var(--bubble-shade),
+        calc(var(--px) * 10) calc(var(--px) * 8) 0 var(--outline),
+        calc(var(--px) * 1) calc(var(--px) * 9) 0 var(--outline),
+        calc(var(--px) * 2) calc(var(--px) * 9) 0 var(--outline),
+        calc(var(--px) * 3) calc(var(--px) * 9) 0 var(--bubble-shade),
+        calc(var(--px) * 4) calc(var(--px) * 9) 0 var(--bubble-shade),
+        calc(var(--px) * 5) calc(var(--px) * 9) 0 var(--bubble-shade),
+        calc(var(--px) * 6) calc(var(--px) * 9) 0 var(--bubble-shade),
+        calc(var(--px) * 7) calc(var(--px) * 9) 0 var(--bubble-shade),
+        calc(var(--px) * 8) calc(var(--px) * 9) 0 var(--bubble-shade),
+        calc(var(--px) * 9) calc(var(--px) * 9) 0 var(--outline),
+        calc(var(--px) * 10) calc(var(--px) * 9) 0 var(--outline),
+        calc(var(--px) * 2) calc(var(--px) * 10) 0 var(--outline),
+        calc(var(--px) * 3) calc(var(--px) * 10) 0 var(--outline),
+        calc(var(--px) * 4) calc(var(--px) * 10) 0 var(--bubble-shade),
+        calc(var(--px) * 5) calc(var(--px) * 10) 0 var(--bubble-shade),
+        calc(var(--px) * 6) calc(var(--px) * 10) 0 var(--bubble-shade),
+        calc(var(--px) * 7) calc(var(--px) * 10) 0 var(--bubble-shade),
+        calc(var(--px) * 8) calc(var(--px) * 10) 0 var(--outline),
+        calc(var(--px) * 9) calc(var(--px) * 10) 0 var(--outline),
+        calc(var(--px) * 4) calc(var(--px) * 11) 0 var(--outline),
+        calc(var(--px) * 5) calc(var(--px) * 11) 0 var(--outline),
+        calc(var(--px) * 6) calc(var(--px) * 11) 0 var(--outline),
+        calc(var(--px) * 7) calc(var(--px) * 11) 0 var(--outline);
+      animation: pixel-rise 9s steps(36, end) infinite;
+    }
+
+    .pixel-bubble:nth-child(1) { left: 8%;  scale: 1;   animation-duration: 9s;  animation-delay: 0s; }
+    .pixel-bubble:nth-child(2) { left: 20%; scale: 0.75; animation-duration: 7s;  animation-delay: 1.4s; }
+    .pixel-bubble:nth-child(3) { left: 33%; scale: 1.5; animation-duration: 12s; animation-delay: 0.6s; }
+    .pixel-bubble:nth-child(4) { left: 48%; scale: 1;   animation-duration: 8s;  animation-delay: 2.2s; }
+    .pixel-bubble:nth-child(5) { left: 62%; scale: 1.25; animation-duration: 10s; animation-delay: 1s; }
+    .pixel-bubble:nth-child(6) { left: 76%; scale: 0.75; animation-duration: 7.5s; animation-delay: 2.8s; }
+    .pixel-bubble:nth-child(7) { left: 88%; scale: 1.5; animation-duration: 13s; animation-delay: 0.3s; }
+
+    @keyframes pixel-rise {
+      0% {
+        translate: 0 0;
+      }
+      50% {
+        translate: 16px -55vh;
+      }
+      100% {
+        translate: -12px -115vh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pixel-bubble {
+        animation: none;
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bubbles" aria-hidden="true">
+    <span class="pixel-bubble"></span>
+    <span class="pixel-bubble"></span>
+    <span class="pixel-bubble"></span>
+    <span class="pixel-bubble"></span>
+    <span class="pixel-bubble"></span>
+    <span class="pixel-bubble"></span>
+    <span class="pixel-bubble"></span>
+  </div>
+
+  <main class="content">
+    <h1>LEVEL START</h1>
+    <p>16-bit bubbles rising on load.</p>
+  </main>
+</body>
+</html>
