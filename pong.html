@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Pearl Pong, Lily's ocean-themed JavaScript game. Angle your shots and rally across a pixel-art coral reef.">
+  <title>Pearl Pong | Lily's Deep Sea Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pong.css?v=desktop-4">
+  <!-- defer runs these files after the HTML is ready, in this order. -->
+  <script src="pong-audio.js?v=classic-2" defer></script>
+  <script src="pong.js?v=desktop-4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#play">Skip to game</a>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#a4efe0" d="M0 3H5V5H9V3H14V6H11V8H7V6H3V7H0ZM0 9H5V11H9V9H14V12H11V14H7V12H3V13H0Z"/><path fill="#ffd68b" d="M13 1h2v2h-2z"/></svg>
+        DEEP SEA ARCADE
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="pong.html" aria-current="page">Pong</a>
+        <a href="snake.html">Snake</a>
+        <a href="breakout.html">Breakout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pong-world">
+    <section class="pong-shell" aria-labelledby="gameTitle">
+      <div class="pong-heading">
+        <div>
+          <p class="eyebrow">LILY'S UNDERWATER ARCADE</p>
+          <h1 id="gameTitle">PEARL <span>PONG</span></h1>
+          <p class="intro">A reef-side rally. Keep the pearl in play.</p>
+        </div>
+        <svg class="pearl-badge" viewBox="0 0 40 40" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#193f55" d="M5 21h30v9H5zM9 30h22v5H9z"/>
+          <path fill="#e8a08c" d="M3 19h6v6h5v5h12v-5h5v-6h6v10h-6v6H9v-6H3z"/>
+          <path fill="#ffd68b" d="M9 24h4v6H9zM17 28h6v7h-6zM27 24h4v6h-4z"/>
+          <path fill="#a4efe0" d="M15 8h10v4h4v12h-4v4H15v-4h-4V12h4z"/>
+          <path fill="#e6f7f3" d="M16 9h8v4h4v9h-4v4h-8v-4h-4v-9h4z"/>
+          <path fill="#fffaf0" d="M16 12h7v5h-7z"/>
+          <path fill="#76b9c2" d="M24 18h4v4h-4v4h-8v-3h8z"/>
+          <path fill="#ffd68b" d="M5 5h3v3H5zM32 10h3v3h-3z"/>
+        </svg>
+      </div>
+
+      <div class="game-console" id="play">
+        <div class="court-labels" aria-hidden="true">
+          <span><i class="paddle-chip"></i> YOU</span>
+          <span class="court-name">THE CORAL COURT</span>
+          <span>COMPUTER <i class="paddle-chip opponent"></i></span>
+        </div>
+        <!-- STEP 1: The game world. These attributes set the drawing size. -->
+        <canvas id="gameCanvas" width="800" height="600" tabindex="0"
+          aria-label="Pearl Pong. Your paddle is on the left; the computer is on the right."
+          aria-describedby="gameInstructions gameStatus">
+          This game needs a browser that supports HTML canvas and JavaScript.
+        </canvas>
+        <p class="visually-hidden">Score: you <span id="scorePlayer">0</span>, computer <span id="scoreAi">0</span>.</p>
+        <div class="console-controls" aria-label="Game controls">
+          <button id="startButton" class="primary-button" type="button">Start game</button>
+          <button id="resetButton" type="button">Restart</button>
+          <button id="soundButton" class="sound-button" type="button" aria-pressed="false">Sound: off</button>
+        </div>
+        <div class="status-row">
+          <p id="gameStatus" role="status" aria-live="polite" aria-atomic="true">Ready to dive? Select Start game.</p>
+          <p id="soundStatus" class="sound-status" role="status" aria-live="polite">Classic Pong beeps are off.</p>
+        </div>
+        <noscript><p class="no-script">Turn on JavaScript in your browser to play Pearl Pong.</p></noscript>
+      </div>
+
+      <div class="play-guide" id="gameInstructions">
+        <p><strong>MOVE</strong> Hold <kbd>↑</kbd> / <kbd>↓</kbd> or <kbd>W</kbd> / <kbd>S</kbd>.</p>
+        <p><strong>AIM</strong> Paddle edges send the pearl at a sharper angle.</p>
+      </div>
+      <details class="ocean-notes">
+        <summary>How to play &amp; sound</summary>
+        <div class="notes-grid">
+          <div>
+            <h2>Find your angle</h2>
+            <p>Guide the aqua paddle on the left. Hit with its middle for a straight shot, its upper edge to send the pearl upward, or its lower edge to send it downward. Score when the computer misses.</p>
+            <p>The pearl speeds up a little with every paddle hit. Each new rally starts at the original speed.</p>
+            <p>First to 10 wins. Reach 10 first for a You Win banner; if the computer reaches 10 first, you see You Lose. Select Play again after a match, or use Restart for a fresh game.</p>
+            <p>Use Pause or Esc to take a break, then Resume to continue.</p>
+          </div>
+          <div>
+            <h2>Classic arcade sound</h2>
+            <p>Switch Sound on for short Pong beeps: a higher beep for paddle hits, a middle beep for walls, and a lower beep when someone scores.</p>
+            <p>You can switch the sounds off at any time.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer><p>DEEP SEA ARCADE / Lily's HTML, CSS &amp; JavaScript projects</p></footer>
+</body>
+</html>

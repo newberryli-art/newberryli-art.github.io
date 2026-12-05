@@ -1,0 +1,188 @@
+/* Pearl Pong: the same pixel-ocean palette as Lily's main arcade.
+   This stylesheet only belongs to pong.html. */
+:root {
+  color-scheme: dark;
+  --deep: #0a263b;
+  --panel: #103b50;
+  --line: #3f9eaa;
+  --aqua: #a4efe0;
+  --gold: #ffd68b;
+  --text: #e6f7f3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--deep);
+  font: 1rem/1.6 'Courier New', monospace;
+}
+a { color: inherit; }
+button, input { font: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visible {
+  outline: 3px solid #fff4d7;
+  outline-offset: 5px;
+}
+header { background: #0b2e43; border-bottom: 4px solid #3b8b95; }
+.topbar {
+  max-width: 1160px;
+  margin: auto;
+  padding: 15px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.brand {
+  text-decoration: none;
+  color: var(--aqua);
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-mark { width: 30px; height: 30px; flex-shrink: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a {
+  display: inline-block;
+  padding: 5px 12px;
+  color: #d5f4ee;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  border: 2px solid transparent;
+}
+nav a:hover, nav a:focus-visible, nav a[aria-current='page'] {
+  color: var(--gold);
+  border-color: #4f99a0;
+  background: #153f50;
+}
+.skip-link { position: fixed; top: -100px; left: 12px; padding: 10px; background: var(--deep); z-index: 10; }
+.skip-link:focus { top: 12px; }
+.pong-world {
+  min-height: calc(100vh - 130px);
+  padding: 26px 20px 36px;
+  background: linear-gradient(#0a263b75, #0a263bb5), url('pong-reef.svg') center bottom / cover fixed;
+  image-rendering: pixelated;
+}
+.pong-shell { max-width: 856px; margin: auto; }
+.pong-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 5px 20px;
+  text-shadow: 2px 2px 0 #092b40;
+}
+p, h1, h2 { margin-top: 0; }
+.eyebrow { color: var(--aqua); font-size: 13px; font-weight: bold; letter-spacing: 2px; margin-bottom: 8px; }
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 5.2vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: #d8fff0;
+  text-shadow: 3px 3px 0 #092b40, 5px 5px 0 #236270;
+}
+h1 span { color: var(--gold); }
+.intro { margin-bottom: 0; color: #edf9f5; }
+.pearl-badge { width: 78px; height: 78px; flex-shrink: 0; image-rendering: pixelated; }
+.game-console {
+  padding: 16px 22px 14px;
+  border: 3px solid #58a5ad;
+  background: #0a263bf7;
+  box-shadow: 6px 6px 0 #061d30;
+}
+.court-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--aqua);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.court-labels > span { display: flex; align-items: center; gap: 8px; }
+.court-labels > span:last-child { color: var(--gold); }
+.court-name { color: #91bcc5; font-size: 12px; }
+.paddle-chip { display: inline-block; width: 5px; height: 15px; background: var(--aqua); }
+.paddle-chip.opponent { background: var(--gold); }
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #061d30;
+  border: 2px solid #367985;
+  image-rendering: pixelated;
+}
+.console-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+button {
+  display: inline-block;
+  padding: 9px 14px;
+  min-height: 46px;
+  color: var(--aqua);
+  background: #153f50;
+  border: 2px solid #4f99a0;
+  box-shadow: 3px 3px 0 #061827;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #205166; border-color: var(--aqua); }
+button:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #061827; }
+.primary-button { color: #173444; background: #f3c67d; border-color: #ffe4a7; min-width: 148px; }
+.primary-button:hover { background: #ffdfa0; border-color: #fff0cb; }
+.sound-button { margin-left: auto; }
+.sound-button[aria-pressed='true'] { background: #24524f; color: #ceffe4; border-color: #9ddcb6; }
+.status-row { margin-top: 12px; }
+#gameStatus { color: #d3ece9; font-size: 14px; min-height: 1.6em; margin-bottom: 3px; }
+.sound-status { color: #9fc0c8; font-size: 12px; margin: 0; }
+.no-script { padding: 10px; border: 2px solid var(--gold); color: var(--gold); }
+.play-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; padding: 22px 5px; }
+.play-guide p { margin: 0; font-size: 14px; }
+.play-guide strong { display: block; color: var(--gold); margin-bottom: 4px; letter-spacing: 1px; }
+kbd { display: inline-block; padding: 0 5px; background: #163e50; border: 1px solid #5d96a0; border-bottom-width: 3px; color: #eefaf3; font: inherit; }
+.ocean-notes { border: 2px solid #367985; padding: 12px 18px; background: #0a263bf2; }
+summary { color: var(--aqua); font-size: 14px; font-weight: bold; cursor: pointer; }
+.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 18px; }
+.notes-grid h2 { color: var(--gold); font-size: 18px; margin-bottom: 8px; }
+.notes-grid p { font-size: 14px; margin-bottom: 12px; }
+.credits { color: #afccd1; }
+.credits a { text-underline-offset: 3px; }
+footer { border-top: 2px solid #285564; text-align: center; color: #a9c9cd; padding: 18px; font-size: 12px; }
+footer p { margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+/* Keep the full court and its controls together on a laptop screen.
+   The drawing world remains 800 × 600; only its display size changes. */
+@media (min-width: 601px) and (min-height: 650px) {
+  .pong-shell { max-width: min(856px, calc((100svh - 440px) * 4 / 3 + 50px)); }
+}
+@media (max-width: 600px) {
+  .topbar { padding: 12px 16px; gap: 8px; }
+  .brand { font-size: 16px; }
+  nav { gap: 2px; }
+  nav a { padding: 5px 8px; }
+  .pong-world { padding: 22px 12px 28px; background-attachment: scroll; }
+  .pong-heading { padding-bottom: 18px; gap: 10px; }
+  .eyebrow { font-size: 11px; letter-spacing: 1px; }
+  .intro { font-size: 14px; }
+  .pearl-badge { width: 54px; height: 54px; }
+  .game-console { padding: 12px 10px; box-shadow: 4px 4px 0 #061d30; }
+  .court-name { display: none !important; }
+  .court-labels { font-size: 12px; }
+  .console-controls { gap: 8px; margin-top: 13px; }
+  .console-controls button { flex: 1 1 auto; }
+  .sound-button { margin-left: 0; }
+  .play-guide { grid-template-columns: 1fr; gap: 12px; padding-top: 20px; }
+  .play-guide strong { display: inline; margin-right: 6px; }
+  .notes-grid { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none; }
+}
