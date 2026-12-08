@@ -132,22 +132,13 @@ snake = [
 score = 0;
 ); // Start the game!
 // We also need to create the first piece of food
-createFood(); // We will write this function soon
-function draw() {
+createFood(function draw() {
     // 1. Clear the canvas
     ctx.fillStyle = 'black';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     // 2. Draw the snake
-    drawSnake();
-
-    // 3. Draw the food
-    drawFood();
-
-    // 4. Draw the score
-    drawScore();
-}
-   function drawSnakePart(part) {
+    drawSnake(   function drawSnakePart(part) {
             ctx.fillStyle = '#4ade80'; // Green
             ctx.strokeStyle = '#166534'; // Dark Green Border
             ctx.fillRect(part.x, part.y, gridSize, gridSize);
@@ -158,35 +149,27 @@ function draw() {
             snake.forEach(drawSnakePart);
         }
 
-function drawFood() {
+);
+
+    // 3. Draw the food
+    drawFood(function drawFood() {
     ctx.fillStyle = '#f87171'; // Red
     ctx.strokeStyle = '#b91c1c'; // Dark Red Border
     ctx.fillRect(food.x, food.y, gridSize, gridSize);
     ctx.strokeRect(food.x, food.y, gridSize, gridSize);
 }
+);
 
-function drawScore() {
+    // 4. Draw the score
+    drawScore(function drawScore() {
     ctx.fillStyle = 'white';
     ctx.font = '20px "Press Start 2P"';
     ctx.fillText('Score: ' + score, 10, 25);
 }
-function randomPosition(min, max) {
-    // Get a random number, round it to the nearest grid square
-    return Math.round((Math.random() * (max - min) + min) / gridSize) * gridSize;
+);
 }
-function createFood() {
-    food = {
-        x: randomPosition(0, canvas.width - gridSize),
-        y: randomPosition(0, canvas.height - gridSize)
-    };
+); // We will write this function soon
 
-    // **Crucial Check:** Make sure food doesn't spawn ON the snake
-    snake.forEach(part => {
-        if (part.x === food.x && part.y === food.y) {
-            createFood(); // If it did, try again (recursion)
-        }
-    });
-}
 
         // The size of each "square" in the game grid
         
