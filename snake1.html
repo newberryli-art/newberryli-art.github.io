@@ -94,7 +94,82 @@
 
     <script>
         // --- Game Setup ---
-        
+    // Add these variables at the top of your script
+let snake;
+let food;
+let score;
+    
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const gridSize = 20; // 20x20 pixels for each square
+let gameSpeed = 100; // Game updates every 100 milliseconds
+let gameLoop; // We will store our setInterval ID here
+let dx = gridSize; // Move one square (20px) to the right
+let dy = 0;       // Don't move up/down
+function main() {
+    // This is our main game loop
+    update();
+    draw();
+}
+function initializeGame() {
+    // This function will set up and start the game
+    // We will add more to this later
+
+    // Stop any old game loop
+    if (gameLoop) {
+        clearInterval(gameLoop);
+    }
+    // Start the new game loop
+    gameLoop = setInterval(main, gameSpeed);
+}
+
+initializeGame(// Make sure this is INSIDE initializeGame()
+snake = [
+    { x: 160, y: 200 }, // Head
+    { x: 140, y: 200 }, // Body
+    { x: 120, y: 200 }  // Tail
+];
+score = 0;
+); // Start the game!
+// We also need to create the first piece of food
+createFood(); // We will write this function soon
+function draw() {
+    // 1. Clear the canvas
+    ctx.fillStyle = 'black';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // 2. Draw the snake
+    drawSnake();
+
+    // 3. Draw the food
+    drawFood();
+
+    // 4. Draw the score
+    drawScore();
+}
+   function drawSnakePart(part) {
+            ctx.fillStyle = '#4ade80'; // Green
+            ctx.strokeStyle = '#166534'; // Dark Green Border
+            ctx.fillRect(part.x, part.y, gridSize, gridSize);
+            ctx.strokeRect(part.x, part.y, gridSize, gridSize);
+        }
+
+        function drawSnake() {
+            snake.forEach(drawSnakePart);
+        }
+
+function drawFood() {
+    ctx.fillStyle = '#f87171'; // Red
+    ctx.strokeStyle = '#b91c1c'; // Dark Red Border
+    ctx.fillRect(food.x, food.y, gridSize, gridSize);
+    ctx.strokeRect(food.x, food.y, gridSize, gridSize);
+}
+
+function drawScore() {
+    ctx.fillStyle = 'white';
+    ctx.font = '20px "Press Start 2P"';
+    ctx.fillText('Score: ' + score, 10, 25);
+}
 
         // The size of each "square" in the game grid
         
