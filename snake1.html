@@ -169,6 +169,22 @@ createFood(function draw() {
 );
 }
 ); // We will write this function soon
+function randomPosition(min, max) {
+    // Get a random number, round it to the nearest grid square
+    return Math.round((Math.random() * (max - min) + min) / gridSize) * gridSize;
+}
+function createFood() {
+    food = {
+        x: randomPosition(0, canvas.width - gridSize),
+        y: randomPosition(0, canvas.height - gridSize)
+    };
+ // **Crucial Check:** Make sure food doesn't spawn ON the snake
+    snake.forEach(part => {
+        if (part.x === food.x && part.y === food.y) {
+            createFood(); // If it did, try again (recursion)
+        }
+    });
+}
 
 
         // The size of each "square" in the game grid
