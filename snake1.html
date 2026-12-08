@@ -111,6 +111,7 @@ function main() {
     update();
     draw();
 }
+        // personal cheak point 2
          function drawSnakePart(part) {
             ctx.fillStyle = '#4ade80'; // Green
             ctx.strokeStyle = '#166534'; // Dark Green Border
@@ -133,8 +134,26 @@ function drawScore() {
     ctx.font = '20px "Press Start 2P"';
     ctx.fillText('Score: ' + score, 10, 25);
 }
+// personal cheak point 3
+        function randomPosition(min, max) {
+    // Get a random number, round it to the nearest grid square
+    return Math.round((Math.random() * (max - min) + min) / gridSize) * gridSize;
+}
+function createFood() {
+    food = {
+        x: randomPosition(0, canvas.width - gridSize),
+        y: randomPosition(0, canvas.height - gridSize)
+    };
 
+  // **Crucial Check:** Make sure food doesn't spawn ON the snake
+    snake.forEach(part => {
+        if (part.x === food.x && part.y === food.y) {
+            createFood(); // If it did, try again (recursion)
+        }
+    });
+}
 
+// personal cheak point 1
 function initializeGame() {// Make sure this is INSIDE initializeGame()
 snake = [
     { x: 160, y: 200 }, // Head
