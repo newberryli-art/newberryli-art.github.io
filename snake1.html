@@ -111,6 +111,30 @@ function main() {
     update();
     draw();
 }
+         function drawSnakePart(part) {
+            ctx.fillStyle = '#4ade80'; // Green
+            ctx.strokeStyle = '#166534'; // Dark Green Border
+            ctx.fillRect(part.x, part.y, gridSize, gridSize);
+            ctx.strokeRect(part.x, part.y, gridSize, gridSize);
+        }
+
+        function drawSnake() {
+            snake.forEach(drawSnakePart);
+        }
+function drawFood() {
+    ctx.fillStyle = '#f87171'; // Red
+    ctx.strokeStyle = '#b91c1c'; // Dark Red Border
+    ctx.fillRect(food.x, food.y, gridSize, gridSize);
+    ctx.strokeRect(food.x, food.y, gridSize, gridSize);
+}
+
+function drawScore() {
+    ctx.fillStyle = 'white';
+    ctx.font = '20px "Press Start 2P"';
+    ctx.fillText('Score: ' + score, 10, 25);
+}
+
+
 function initializeGame() {// Make sure this is INSIDE initializeGame()
 snake = [
     { x: 160, y: 200 }, // Head
@@ -133,6 +157,22 @@ score = 0;
 initializeGame(); // Start the game!
         // We also need to create the first piece of food
 createFood(); // We will write this function soon
+function draw() {
+    // 1. Clear the canvas
+    ctx.fillStyle = 'black';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // 2. Draw the snake
+    drawSnake();
+
+    // 3. Draw the food
+    drawFood();
+
+    // 4. Draw the score
+    drawScore();
+}
+
+
 
         
         // The size of each "square" in the game grid
