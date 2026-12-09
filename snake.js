@@ -10,7 +10,7 @@ ctx.imageSmoothingEnabled = false;
 
 // Step 2: Variables describe the grid, timing, controls, and current game state.
 const gridSize = 20;
-const gameSpeed = 125; // One move every 100 milliseconds. The speed stays fixed.
+const gameSpeed = 200; // One move every 100 milliseconds. The speed stays fixed.
 const scoreDisplay = document.getElementById('score');
 const pearlCount = document.getElementById('pearl-count');
 const gameStatus = document.getElementById('gameStatus');
