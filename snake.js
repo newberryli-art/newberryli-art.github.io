@@ -1,7 +1,7 @@
-/* REEF EEL — Lily's JavaScript Snake project.
+/* REEF EEL â€” Lily's JavaScript Snake project.
    The numbered comments follow the eight classroom steps. */
 
-// Step 1: Set up the 400 × 400 canvas where the game is drawn.
+// Step 1: Set up the 400 Ã— 400 canvas where the game is drawn.
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 canvas.width = 400;
@@ -10,7 +10,10 @@ ctx.imageSmoothingEnabled = false;
 
 // Step 2: Variables describe the grid, timing, controls, and current game state.
 const gridSize = 20;
-const gameSpeed = 200; // One move every 100 milliseconds. The speed stays fixed.
+const startingSpeed = 200;
+const minGameSpeed = 100;
+const speedStep = 10;
+let gameSpeed = startingSpeed; // Delay in milliseconds: a smaller number is faster.
 const scoreDisplay = document.getElementById('score');
 const pearlCount = document.getElementById('pearl-count');
 const gameStatus = document.getElementById('gameStatus');
@@ -44,6 +47,7 @@ function initializeGame(startImmediately = false) {
   dx = gridSize;
   dy = 0;
   score = 0;
+  gameSpeed = startingSpeed;
   changingDirection = false;
   gameState = 'ready';
   createFood();
@@ -61,13 +65,18 @@ function stopGameLoop() {
   }
 }
 
+// setInterval keeps its original delay, so replace it when the speed changes.
+function restartGameLoop() {
+  stopGameLoop();
+  gameLoop = setInterval(main, gameSpeed);
+}
+
 function startGame() {
   if (gameState !== 'ready' && gameState !== 'paused') return;
-  stopGameLoop();
   gameState = 'playing';
   updateMessages();
   gameStatus.textContent = 'Playing. Guide your eel to the pearls and avoid the walls and its own body.';
-  gameLoop = setInterval(main, gameSpeed);
+  restartGameLoop();
   canvas.focus({preventScroll: true});
 }
 
@@ -112,12 +121,15 @@ function update() {
   if (ateFood) {
     // Step 6: Eating adds 10 points and keeps the tail, growing the snake by one segment.
     score += 10;
+    const previousSpeed = gameSpeed;
+    gameSpeed = Math.max(minGameSpeed, gameSpeed - speedStep);
     createFood();
     if (food === null) {
       changingDirection = false;
       finishGame(true);
       return;
     }
+    if (gameSpeed !== previousSpeed) restartGameLoop();
     gameStatus.textContent = `Pearl collected! Score: ${score}.`;
   } else {
     snake.pop();
