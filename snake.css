@@ -1,0 +1,78 @@
+/* Reef Eel uses the arcade's shared style.css, with a local fallback for preview. */
+:root { --deep: #0a263b; --panel: #103b50; --line: #3f9eaa; --aqua: #a4efe0; --gold: #ffd68b; --text: #e6f7f3; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; color: var(--text); background: var(--deep); font-family: 'Courier New', monospace; font-size: 16px; line-height: 1.5; }
+a { color: inherit; }
+h1, h2, p { margin-top: 0; }
+header { background: #0b2e43; border-bottom: 4px solid #3b8b95; }
+.topbar { max-width: 1160px; margin: auto; padding: 15px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.brand { text-decoration: none; color: var(--aqua); font-size: 18px; font-weight: bold; letter-spacing: 1px; display: flex; align-items: center; gap: 12px; }
+.brand-mark { width: 30px; height: 30px; image-rendering: pixelated; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a { display: inline-block; padding: 5px 12px; color: #d5f4ee; text-decoration: none; font-weight: bold; font-size: 14px; border: 2px solid transparent; }
+nav a:hover, nav a:focus-visible, nav a[aria-current='page'] { color: var(--gold); border-color: #4f99a0; background: #153f50; }
+button, a, summary, canvas { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible, summary:focus-visible, canvas:focus-visible { outline: 3px solid #e6fff1; outline-offset: 4px; }
+.skip-link { position: absolute; top: -100px; left: 16px; z-index: 20; padding: 10px 16px; background: #ffd68b; color: #092b40; font-weight: bold; }
+.skip-link:focus { top: 10px; }
+.snake-world { min-height: calc(100vh - 128px); padding: 25px 20px 30px; background: linear-gradient(#0a263b65, #0a263b94), url('snake-reef.svg') center / cover fixed; image-rendering: pixelated; }
+.snake-shell { width: 100%; max-width: 456px; margin: 0 auto; }
+.snake-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 18px; }
+.eyebrow { color: var(--aqua); font-size: 12px; font-weight: bold; letter-spacing: 1.8px; margin: 0 0 7px; }
+h1 { font-size: clamp(34px, 5vw, 44px); line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 10px; font-weight: 900; color: #d8fff0; text-shadow: 3px 3px 0 #092b40; }
+h1 span { color: var(--gold); }
+.intro { color: #edf9f5; font-size: 16px; line-height: 1.45; margin-bottom: 0; }
+.snake-badge { flex: 0 0 75px; width: 75px; height: 64px; image-rendering: pixelated; }
+.game-console { border: 3px solid #4f96a0; padding: 19px 22px 13px; background: #0a263bf5; box-shadow: 6px 6px 0 #061d30; }
+.scoreboard { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 12px; }
+#score { color: var(--aqua); font-size: 20px; font-weight: bold; }
+.pearl-counter { font-size: 14px; color: var(--gold); display: flex; align-items: center; gap: 5px; }
+.pearl-icon { display: inline-block; width: 10px; height: 10px; background: #fff7d2; box-shadow: 2px 0 #e0af5e, -2px 0 #e0af5e, 0 2px #e0af5e, 0 -2px #e0af5e; margin-right: 6px; }
+#game-container { position: relative; width: 100%; aspect-ratio: 1; border: 3px solid #438891; background: #071e2f; box-shadow: 0 4px 0 #051a28; }
+#gameCanvas { display: block; width: 100%; height: 100%; max-width: 100%; margin: 0; background: #071e2f; image-rendering: pixelated; }
+.game-message { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 24px); max-height: calc(100% - 16px); padding: 17px 12px 14px; background: #092739f7; border: 2px solid #77c1be; text-align: center; box-shadow: 4px 4px 0 #051a28; overflow: auto; }
+.game-message h2 { color: var(--gold); font-size: 23px; line-height: 1.2; letter-spacing: -0.6px; margin: 0 0 15px; text-shadow: 2px 2px 0 #041b29; }
+.game-message p { font-size: 16px; margin-bottom: 12px; line-height: 1.45; }
+.game-message .message-eyebrow { font-size: 12px; letter-spacing: 2px; color: #a4efe0; margin-bottom: 7px; }
+.game-message .message-tip { font-size: 14px; color: #bcddd5; }
+.game-message .message-prompt { margin-bottom: 0; color: var(--gold); font-size: 15px; font-weight: bold; }
+.control-directions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 16px; text-align: left; margin: 0 0 15px; font-size: 16px; }
+.control-directions div { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.control-directions dt { color: #c5e4df; }
+.control-directions dd { margin: 0; white-space: nowrap; color: #e6f7f3; }
+.result-message { border-color: var(--gold); }
+.result-message h2 { color: #ffd68b; font-size: 29px; }
+.game-message .final-score { font-size: 22px; font-weight: bold; color: var(--aqua); }
+.console-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 17px; }
+button { appearance: none; font: bold 15px 'Courier New', monospace; border: 2px solid #57959f; padding: 10px 20px; background: #123c4e; color: var(--aqua); box-shadow: 3px 3px 0 #061827; min-height: 44px; cursor: pointer; }
+button:hover { background: #205166; border-color: var(--aqua); }
+button:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 #061827; }
+.primary-button { color: #173444; background: #f3c67d; border-color: #ffe4a7; min-width: 128px; }
+.primary-button:hover { background: #ffdfa0; border-color: #fff0cb; }
+#gameStatus { color: #c4e0d9; font-size: 14px; text-align: center; min-height: 42px; margin: 12px 0 0; line-height: 1.4; }
+.no-script { color: var(--gold); border: 2px solid var(--gold); padding: 12px; }
+.play-guide { text-align: center; color: #c5e4df; font-size: 14px; margin: 20px 0 16px; }
+.play-guide strong { color: var(--gold); margin-right: 8px; }
+kbd { display: inline-block; padding: 0 4px; background: #123d50; border: 1px solid #5d96a0; border-bottom-width: 3px; color: #eefaf3; font: inherit; }
+.ocean-notes { padding: 12px 16px; border: 2px solid #367985; background: #0a263bf2; }
+summary { color: var(--aqua); font-size: 15px; font-weight: bold; cursor: pointer; }
+.ocean-notes p { font-size: 16px; margin: 14px 0 0; }
+footer { border-top: 2px solid #285564; text-align: center; color: #a9c9cd; padding: 16px; font-size: 12px; }
+footer p { margin: 0; }
+/* A narrow browser window keeps the square board, with keyboard controls. */
+@media (max-width: 520px) {
+  .topbar { padding: 12px 16px; gap: 8px; }
+  .brand { font-size: 16px; }
+  nav { gap: 2px; }
+  nav a { padding: 5px 8px; }
+  .snake-world { padding: 22px 10px; background-attachment: scroll; }
+  .game-console { padding: 15px 10px 10px; box-shadow: 4px 4px 0 #061d30; }
+  .snake-badge { flex-basis: 56px; width: 56px; height: 50px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.5px; }
+  .game-message { padding: 12px 8px; }
+  .game-message h2 { font-size: 21px; margin-bottom: 12px; }
+  .game-message p { margin-bottom: 10px; }
+  .play-guide { line-height: 2; }
+}
+@media (prefers-reduced-motion: reduce) { button:active { transform: none; } }

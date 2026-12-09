@@ -1,278 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Retro Eel Game</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #222;
-            color: #eee;
-            font-family: 'Press Start 2P', cursive;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            text-align: center;
-        }
-        h1 {
-            font-size: 2rem;
-            text-transform: uppercase;
-            color: #4ade80; /* Green color */
-            margin-bottom: 10px;
-        }
-        #score {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-        }
-        #game-container {
-            position: relative;
-            /* Make canvas responsive */
-            width: 90vw;
-            height: 90vw;
-            max-width: 400px;
-            max-height: 400px;
-        }
-        canvas {
-            background-color: #000;
-            border: 4px solid #444;
-            border-radius: 8px;
-            /* Make canvas fill its container */
-            width: 100%;
-            height: 100%;
-        }
-        #game-over-message {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: white;
-            background-color: rgba(0, 0, 0, 0.8);
-            padding: 20px 40px;
-            border-radius: 10px;
-            text-align: center;
-            display: none; /* Hidden by default */
-        }
-        #game-over-message h2 {
-            margin: 0 0 15px;
-            font-size: 1.2rem;
-            color: #f87171; /* Red color */
-        }
-        #play-again-btn {
-            font-family: 'Press Start 2P', cursive;
-            font-size: 0.9rem;
-            padding: 12px 24px;
-            border: 2px solid white;
-            background-color: transparent;
-            color: white;
-            cursor: pointer;
-            text-transform: uppercase;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        #play-again-btn:hover {
-            background-color: white;
-            color: black;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Collect pearls and guide a pixel-art eel through Lily's underwater arcade.">
+  <title>Reef Eel | Lily's Deep Sea Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="snake.css?v=reef-eel-1">
+  <script src="snake.js?v=reef-eel-1" defer></script>
 </head>
 <body>
-    <h1>Snake</h1>
-    <div id="score">Score: 0</div>
-    <div id="game-container">
-        <canvas id="gameCanvas" width="400" height="400"></canvas>
-        <div id="game-over-message">
-            <h2>Game Over!</h2>
-            <button id="play-again-btn">Play Again</button>
-        </div>
+  <a class="skip-link" href="#gameCanvas">Skip to game</a>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#a4efe0" d="M0 3H5V5H9V3H14V6H11V8H7V6H3V7H0ZM0 9H5V11H9V9H14V12H11V14H7V12H3V13H0Z"/><path fill="#ffd68b" d="M13 1h2v2h-2z"/></svg>
+        DEEP SEA ARCADE
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="pong.html">Pong</a>
+        <a href="snake.html" aria-current="page">Snake</a>
+        <a href="breakout.html">Breakout</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        
+  <main class="snake-world">
+    <section class="snake-shell" aria-labelledby="gameTitle">
+      <div class="snake-heading">
+        <div>
+          <p class="eyebrow">LILY'S UNDERWATER ARCADE</p>
+          <h1 id="gameTitle">REEF <span>EEL</span></h1>
+          <p class="intro">Collect pearls. Grow your eel.</p>
+        </div>
+        <svg class="snake-badge" viewBox="0 0 50 38" shape-rendering="crispEdges" aria-hidden="true"><path fill="#447f78" d="M7 26h17v-6h7V8H20v7h-6v6h-4v-9h7V5h17v3h3v15h-5v6h-8v3H7z"/><path fill="#76d5ac" d="M7 28h17v-6h9V9H21v8h-8v3h11v-8h6v7h-9v6H7z"/><path fill="#d4cd8b" d="M19 5h15v3H19zM34 10h3v10h-3zM24 23h6v3h-6z"/><path fill="#a4efd1" d="M9 14h11v8H9v-2H6v-4h3z"/><rect x="9" y="15" width="2" height="2" fill="#092b40"/><path fill="#20584e" d="M6 19h8v2H6z"/><path fill="#ffd68b" d="M41 24h4v2h2v4h-2v2h-4v-2h-2v-4h2z"/><rect x="41" y="26" width="3" height="3" fill="#fff9dc"/></svg>
+      </div>
 
-       const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-const gridSize = 20;
-let gameSpeed = 100;
-let gameLoop;
-let dx = gridSize;
-let dy = 0;      
-let snake;
-let food;
-let score;
- let changingDirection = false;
+      <div class="game-console">
+        <div class="scoreboard">
+          <div id="score">Score: 0</div>
+          <div class="pearl-counter"><span class="pearl-icon" aria-hidden="true"></span> Pearls: <span id="pearl-count">0</span></div>
+        </div>
+        <div id="game-container">
+          <!-- Step 1: Keep these drawing dimensions at 400 by 400. -->
+          <canvas id="gameCanvas" width="400" height="400" tabindex="0"
+            aria-label="Reef Eel game board. Use the arrow keys or W A S D to steer."
+            aria-describedby="gameInstructions gameStatus">
+            This game needs a browser that supports HTML canvas and JavaScript.
+          </canvas>
 
-        
-createFood();
-function randomPosition(min, max) {
-    return Math.round((Math.random() * (max - min) + min) / gridSize) * gridSize;
-}
-function createFood() {
-    food = {
-        x: randomPosition(0, canvas.width - gridSize),
-        y: randomPosition(0, canvas.height - gridSize)
-    };
-        }
+          <div class="game-message" id="start-message">
+            <p class="message-eyebrow">PEARL HUNT</p>
+            <h2>READY TO SWIM?</h2>
+            <dl class="control-directions" aria-label="Keyboard directions">
+              <div><dt>Up</dt><dd><kbd>↑</kbd> / <kbd>W</kbd></dd></div>
+              <div><dt>Down</dt><dd><kbd>↓</kbd> / <kbd>S</kbd></dd></div>
+              <div><dt>Left</dt><dd><kbd>←</kbd> / <kbd>A</kbd></dd></div>
+              <div><dt>Right</dt><dd><kbd>→</kbd> / <kbd>D</kbd></dd></div>
+            </dl>
+            <p>Collect pearls for 10 points.<br>Avoid the walls and your tail.</p>
+            <p class="message-tip">Pause: Esc, P, or the Pause button.</p>
+            <p class="message-prompt">Select Start below.</p>
+          </div>
 
-      
-        function main() {
-    update();
-    draw();
-main();
-        }
-function initializeGame() {
-    if (gameLoop) {
-        clearInterval(gameLoop);
-    }
-    function update() {
-    if (didGameEnd()) {
-        clearInterval(gameLoop);
-        alert('Game Over! Score: ' + score);
-        return;
-    }
-function update() {
-    if (didGameEnd()) { ... } 
-    changingDirection = false;
-}
+          <div class="game-message" id="pause-message" hidden>
+            <p class="message-eyebrow">TAKE A BREATHER</p>
+            <h2>DIVE PAUSED</h2>
+            <p>Your eel is waiting.</p>
+            <p class="message-prompt">Select Resume to keep swimming.</p>
+          </div>
 
-    gameLoop = setInterval(main, gameSpeed);
-}
-    function draw() {
-    // 1. Clear the canvas
-    ctx.fillStyle = 'black';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+          <!-- The teacher's result banner and Play Again button. -->
+          <div class="game-message result-message" id="game-over-message" hidden>
+            <p class="message-eyebrow">END OF THE DIVE</p>
+            <h2 id="result-title">Game Over!</h2>
+            <p id="result-message">Your eel hit an obstacle.</p>
+            <p id="final-score" class="final-score">Final score: 0</p>
+            <button id="play-again-btn" class="primary-button" type="button">Play Again</button>
+          </div>
+        </div>
 
-    // 2. Draw the snake
-    drawSnake();
+        <div class="console-controls" aria-label="Game controls">
+          <button id="startButton" class="primary-button" type="button">Start</button>
+          <button id="resetButton" type="button">Restart</button>
+        </div>
+        <p id="gameStatus" role="status" aria-live="polite" aria-atomic="true">Ready to swim. Select Start.</p>
+        <noscript><p class="no-script">Turn on JavaScript in your browser to play Reef Eel.</p></noscript>
+      </div>
 
-    // 3. Draw the food
-    drawFood();
-
-    // 4. Draw the score
-    drawScore();
-}
-   function drawSnakePart(part) {
-            ctx.fillStyle = ' #ffd68b'; // gold
-            ctx.strokeStyle = '#166534'; // Dark Green Border like the colored boarder like it is 
-            ctx.fillRect(part.x, part.y, gridSize, gridSize);
-            ctx.strokeRect(part.x, part.y, gridSize, gridSize);
-        }
-
-        function drawSnake() {
-            snake.forEach(drawSnakePart);
-        }
-// change this color Alis
-function drawFood() {
-    ctx.fillStyle = '#a4efe0'; // aqua
-    ctx.strokeStyle = '#4f99a0'; // Border
-    ctx.fillRect(food.x, food.y, gridSize, gridSize);
-    ctx.strokeRect(food.x, food.y, gridSize, gridSize);
-}
-
-function drawScore() {
-    ctx.fillStyle = 'white';
-    ctx.font = '20px "Press Start 2P"';
-    ctx.fillText('Score: ' + score, 10, 25);
-}
-    
-
-        
-
-        
-        
-        
-        // --- Game Logic ---
-         const head = { x: snake[0].x + dx, y: snake[0].y + dy };
-    snake.unshift(head); // Add new head to the front
-              // Create a new head for the snake based on the current direction (dx, dy)
-         // Add the new head to the beginning of the snake array
-
-           if (head.x === food.x && head.y === food.y) {
-        score += 10;
-        createFood();
-        // Don't pop the tail... this makes the snake grow!
-    } else {
-        snake.pop(); // Remove the tail
-    }
-}
-
-    
-        
-        /** Generates a random coordinate on the grid */
-            // Create random x/y coordinates for the food
- 
-            // Ensure food doesn't spawn on top of the snake
-        snake.forEach(part => {
-        if (part.x === food.x && part.y === food.y) {
-            createFood(); // If it did, try again (recursion)
-        }
-    });
-}
-function changeDirection(event) {
-    const LEFT_KEY = 37;
-    const RIGHT_KEY = 39;
-    const UP_KEY = 38;
-    const DOWN_KEY = 40;
-
-    // Prevent reversing on itself
-    if (changingDirection) return;
-    changingDirection = true; // Lock direction change for this tick
-
-    const keyPressed = event.keyCode;
-    const goingUp = dy === -gridSize;
-    const goingDown = dy === gridSize;
-    const goingRight = dx === gridSize;
-    const goingLeft = dx === -gridSize;
-
-    if (keyPressed === LEFT_KEY && !goingRight) { dx = -gridSize; dy = 0; }
-    if (keyPressed === UP_KEY && !goingDown) { dx = 0; dy = -gridSize; }
-    if (keyPressed === RIGHT_KEY && !goingLeft) { dx = gridSize; dy = 0; }
-    if (keyPressed === DOWN_KEY && !goingUp) { dx = 0; dy = gridSize; }
-}
-
- 
-
-
-            // Check for collision with itself
-function didGameEnd() {
-    // 1. Check for Self-Collision
-    // Loop from 4 (the head can't hit the first few parts)
-    for (let i = 4; i < snake.length; i++) {
-        if (snake[i].x === snake[0].x && snake[i].y === snake[0].y) {
-            return true;
-        }
-    }
-
-
-            // Start from i = 4 because the head can't collide with the first few parts
-     // 2. Check for Wall Collision
-    const hitLeftWall = snake[0].x < 0;
-    const hitRightWall = snake[0].x > canvas.width - gridSize;
-    const hitTopWall = snake[0].y < 0;
-    const hitBottomWall = snake[0].y > canvas.height - gridSize;
-
-    return hitLeftWall || hitRightWall || hitTopWall || hitBottomWall;
-}
-
-        // --- Event Listeners ---
-        document.addEventListener('keydown', changeDirection);
-
-        // --- Start Game ---
-        initializeGame(// Make sure this is INSIDE initializeGame()
-snake = [
-    { x: 160, y: 200 }, // Head
-    { x: 140, y: 200 }, // Body
-    { x: 120, y: 200 }  // Tail
-];
-// Add this INSIDE initializeGame()
-score = 0;
-); // Start the game!
-
-    </script>
+      <p class="play-guide" id="gameInstructions"><strong>STEER</strong> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></p>
+      <details class="ocean-notes">
+        <summary>How to play</summary>
+        <p>Turn toward a golden pearl to collect it. Each pearl adds 10 points and one segment to your eel.</p>
+        <p>Your eel keeps swimming in its current direction. You cannot turn straight back into yourself. Hitting a wall or your body ends the game.</p>
+        <p>Use Pause, Esc, or P to take a break. Select Resume to continue. Restart returns to the starting banner; Play Again begins a fresh dive after Game Over.</p>
+      </details>
+    </section>
+  </main>
+  <footer><p>DEEP SEA ARCADE / Lily's HTML, CSS &amp; JavaScript projects</p></footer>
 </body>
 </html>
-
