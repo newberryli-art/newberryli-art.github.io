@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Collect pearls and guide a pixel-art eel through Lily's underwater arcade.">
+  <title>Reef Eel | Lily's Deep Sea Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="snake.css?v=reef-eel-1">
+  <script src="snake.js?v=reef-eel-speed-2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#gameCanvas">Skip to game</a>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#a4efe0" d="M0 3H5V5H9V3H14V6H11V8H7V6H3V7H0ZM0 9H5V11H9V9H14V12H11V14H7V12H3V13H0Z"/><path fill="#ffd68b" d="M13 1h2v2h-2z"/></svg>
+        DEEP SEA ARCADE
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="pong.html">Pong</a>
+        <a href="snake.html" aria-current="page">Snake</a>
+        <a href="breakout.html">Breakout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="snake-world">
+    <section class="snake-shell" aria-labelledby="gameTitle">
+      <div class="snake-heading">
+        <div>
+          <p class="eyebrow">LILY'S UNDERWATER ARCADE</p>
+          <h1 id="gameTitle">REEF <span>EEL</span></h1>
+          <p class="intro">Collect pearls. Grow your eel.</p>
+        </div>
+        <svg class="snake-badge" viewBox="0 0 50 38" shape-rendering="crispEdges" aria-hidden="true"><path fill="#447f78" d="M7 26h17v-6h7V8H20v7h-6v6h-4v-9h7V5h17v3h3v15h-5v6h-8v3H7z"/><path fill="#76d5ac" d="M7 28h17v-6h9V9H21v8h-8v3h11v-8h6v7h-9v6H7z"/><path fill="#d4cd8b" d="M19 5h15v3H19zM34 10h3v10h-3zM24 23h6v3h-6z"/><path fill="#a4efd1" d="M9 14h11v8H9v-2H6v-4h3z"/><rect x="9" y="15" width="2" height="2" fill="#092b40"/><path fill="#20584e" d="M6 19h8v2H6z"/><path fill="#ffd68b" d="M41 24h4v2h2v4h-2v2h-4v-2h-2v-4h2z"/><rect x="41" y="26" width="3" height="3" fill="#fff9dc"/></svg>
+      </div>
+
+      <div class="game-console">
+        <div class="scoreboard">
+          <div id="score">Score: 0</div>
+          <div class="pearl-counter"><span class="pearl-icon" aria-hidden="true"></span> Pearls: <span id="pearl-count">0</span></div>
+        </div>
+        <div id="game-container">
+          <!-- Step 1: Keep these drawing dimensions at 400 by 400. -->
+          <canvas id="gameCanvas" width="400" height="400" tabindex="0"
+            aria-label="Reef Eel game board. Use the arrow keys or W A S D to steer."
+            aria-describedby="gameInstructions gameStatus">
+            This game needs a browser that supports HTML canvas and JavaScript.
+          </canvas>
+
+          <div class="game-message" id="start-message">
+            <p class="message-eyebrow">PEARL HUNT</p>
+            <h2>READY TO SWIM?</h2>
+            <dl class="control-directions" aria-label="Keyboard directions">
+              <div><dt>Up</dt><dd><kbd>↑</kbd> / <kbd>W</kbd></dd></div>
+              <div><dt>Down</dt><dd><kbd>↓</kbd> / <kbd>S</kbd></dd></div>
+              <div><dt>Left</dt><dd><kbd>←</kbd> / <kbd>A</kbd></dd></div>
+              <div><dt>Right</dt><dd><kbd>→</kbd> / <kbd>D</kbd></dd></div>
+            </dl>
+            <p>Collect pearls for 10 points.<br>Avoid the walls and your tail.</p>
+            <p class="message-tip">Pause: Esc, P, or the Pause button.</p>
+            <p class="message-prompt">Select Start below.</p>
+          </div>
+
+          <div class="game-message" id="pause-message" hidden>
+            <p class="message-eyebrow">TAKE A BREATHER</p>
+            <h2>DIVE PAUSED</h2>
+            <p>Your eel is waiting.</p>
+            <p class="message-prompt">Select Resume to keep swimming.</p>
+          </div>
+
+          <!-- The teacher's result banner and Play Again button. -->
+          <div class="game-message result-message" id="game-over-message" hidden>
+            <p class="message-eyebrow">END OF THE DIVE</p>
+            <h2 id="result-title">Game Over!</h2>
+            <p id="result-message">Your eel hit an obstacle.</p>
+            <p id="final-score" class="final-score">Final score: 0</p>
+            <button id="play-again-btn" class="primary-button" type="button">Play Again</button>
+          </div>
+        </div>
+
+        <div class="console-controls" aria-label="Game controls">
+          <button id="startButton" class="primary-button" type="button">Start</button>
+          <button id="resetButton" type="button">Restart</button>
+        </div>
+        <p id="gameStatus" role="status" aria-live="polite" aria-atomic="true">Ready to swim. Select Start.</p>
+        <noscript><p class="no-script">Turn on JavaScript in your browser to play Reef Eel.</p></noscript>
+      </div>
+
+      <p class="play-guide" id="gameInstructions"><strong>STEER</strong> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></p>
+      <details class="ocean-notes">
+        <summary>How to play</summary>
+        <p>Turn toward a golden pearl to collect it. Each pearl adds 10 points and one segment to your eel.</p>
+        <p>Your eel starts slowly and speeds up with each pearl. It reaches its fastest pace after 10 pearls. Each new game starts slowly again.</p>
+        <p>Your eel keeps swimming in its current direction. You cannot turn straight back into yourself. Hitting a wall or your body ends the game.</p>
+        <p>Use Pause, Esc, or P to take a break. Select Resume to continue. Restart returns to the starting banner; Play Again begins a fresh dive after Game Over.</p>
+      </details>
+    </section>
+  </main>
+  <footer><p>DEEP SEA ARCADE / Lily's HTML, CSS &amp; JavaScript projects</p></footer>
+</body>
+</html>
