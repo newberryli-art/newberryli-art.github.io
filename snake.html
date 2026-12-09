@@ -192,8 +192,8 @@ function update() {
     drawScore();
 }
    function drawSnakePart(part) {
-            ctx.fillStyle = '#4ade80'; // Green
-            ctx.strokeStyle = '#166534'; // Dark Green Border
+            ctx.fillStyle = ' #ffd68b'; // gold
+            ctx.strokeStyle = '#166534'; // Dark Green Border like the colored boarder like it is 
             ctx.fillRect(part.x, part.y, gridSize, gridSize);
             ctx.strokeRect(part.x, part.y, gridSize, gridSize);
         }
@@ -201,7 +201,7 @@ function update() {
         function drawSnake() {
             snake.forEach(drawSnakePart);
         }
-
+// change this color Alis
 function drawFood() {
     ctx.fillStyle = '#f87171'; // Red
     ctx.strokeStyle = '#b91c1c'; // Dark Red Border
