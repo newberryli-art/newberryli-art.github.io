@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Retro Snake Game</title>
+    <title>Retro Eel Game</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -84,7 +84,6 @@
     <h1>Snake</h1>
     <div id="score">Score: 0</div>
     <div id="game-container">
-        <!-- We must set canvas width/height attributes for its internal coordinate system -->
         <canvas id="gameCanvas" width="400" height="400"></canvas>
         <div id="game-over-message">
             <h2>Game Over!</h2>
@@ -93,35 +92,23 @@
     </div>
 
     <script>
-        // --- Game Setup ---
         
 
-        // The size of each "square" in the game grid
        const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
-const gridSize = 20; // 20x20 pixels for each square
-let gameSpeed = 100; // Game updates every 100 milliseconds
-let gameLoop; // We will store our setInterval ID here
-let dx = gridSize; // Move one square (20px) to the right
-let dy = 0;       // Don't move up/down
-// Add these variables at the top of your script
+const gridSize = 20;
+let gameSpeed = 100;
+let gameLoop;
+let dx = gridSize;
+let dy = 0;      
 let snake;
 let food;
 let score;
  let changingDirection = false;
 
-            // --- Game State ---
-            // The snake is an array of coordinates, starting with the head
-            // dx/dy control direction. Start moving right.
-            // dx = 20 (move 1 grid square right), dy = 0 (don't move up/down)
-            // Prevents reversing on itself
-            // Milliseconds per game "tick"
-            
-             // Create the first piece of food
-        // We also need to create the first piece of food
-createFood(); // We will write this function soon
+        
+createFood();
 function randomPosition(min, max) {
-    // Get a random number, round it to the nearest grid square
     return Math.round((Math.random() * (max - min) + min) / gridSize) * gridSize;
 }
 function createFood() {
@@ -129,54 +116,31 @@ function createFood() {
         x: randomPosition(0, canvas.width - gridSize),
         y: randomPosition(0, canvas.height - gridSize)
     };
-
-             // Start the game loop
         }
 
-        // --- Main Game Loop ---
-        // This function runs every `gameSpeed` milliseconds
+      
         function main() {
-    // This is our main game loop
     update();
     draw();
 main();
         }
-
-            // Check if the game should end (e.g., snake hit wall or self)
-         // Allow next key press
-            
-            // Set a timeout to run the main loop again
-        
 function initializeGame() {
-    // This function will set up and start the game
-    // We will add more to this later
-
-    // Stop any old game loop
     if (gameLoop) {
         clearInterval(gameLoop);
     }
     function update() {
-    // 1. Check for Game Over first
     if (didGameEnd()) {
-        clearInterval(gameLoop); // Stop the game
+        clearInterval(gameLoop);
         alert('Game Over! Score: ' + score);
         return;
     }
 function update() {
-    if (didGameEnd()) { ... } // Keep this
-
-    changingDirection = false; // Allow new input
-
-    // ... rest of the update function
+    if (didGameEnd()) { ... } 
+    changingDirection = false;
 }
 
-    // Start the new game loop
     gameLoop = setInterval(main, gameSpeed);
 }
-
-        // Recursively call the main loop
-        
-        // --- Drawing Functions ---
     function draw() {
     // 1. Clear the canvas
     ctx.fillStyle = 'black';
